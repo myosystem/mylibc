@@ -40,6 +40,29 @@ namespace std {
 		typedef T type;
 	};
 
+	template<class T> class remove_const {
+	public:
+		typedef T type;
+	};
+	template<class T> class remove_const<const T> {
+	public:
+		typedef T type;
+	};
+
+	template<class T> class remove_volatile {
+	public:
+		typedef T type;
+	};
+	template<class T> class remove_volatile<volatile T> {
+	public:
+		typedef T type;
+	};
+
+	template<class T> class remove_cv {
+	public:
+		typedef typename remove_volatile<typename remove_const<T>::type>::type type;
+	};
+
 	template<class T>
 	class remove_reference {
 	public:
@@ -57,6 +80,32 @@ namespace std {
 	public:
 		typedef T type;
 	};
+
+	template<class T>
+	class is_integral : public false_type {};
+
+	template<class T> class is_integral<const T> : public is_integral<T> {};
+	template<class T> class is_integral<volatile T> : public is_integral<T> {};
+	template<class T> class is_integral<const volatile T> : public is_integral<T> {};
+
+	template<> class is_integral<bool> : public true_type {};
+	template<> class is_integral<char> : public true_type {};
+	template<> class is_integral<signed char> : public true_type {};
+	template<> class is_integral<unsigned char> : public true_type {};
+	template<> class is_integral<wchar_t> : public true_type {};
+	template<> class is_integral<char16_t> : public true_type {};
+	template<> class is_integral<char32_t> : public true_type {};
+	template<> class is_integral<short> : public true_type {};
+	template<> class is_integral<int> : public true_type {};
+	template<> class is_integral<long> : public true_type {};
+	template<> class is_integral<long long> : public true_type {};
+	template<> class is_integral<unsigned short> : public true_type {};
+	template<> class is_integral<unsigned int> : public true_type {};
+	template<> class is_integral<unsigned long> : public true_type {};
+	template<> class is_integral<unsigned long long> : public true_type {};
+#if __cplusplus >= 202002L
+	template<> class is_integral<char8_t> : public true_type {};
+#endif
 
 	template<class T>
 	class add_rvalue_reference {
