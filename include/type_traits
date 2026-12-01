@@ -81,6 +81,12 @@ namespace std {
 		typedef T type;
 	};
 
+	template<class T> class remove_pointer { public: typedef T type; };
+	template<class T> class remove_pointer<T*> { public: typedef T type; };
+	template<class T> class remove_pointer<T* const> { public: typedef T type; };
+	template<class T> class remove_pointer<T* volatile> { public: typedef T type; };
+	template<class T> class remove_pointer<T* const volatile> { public: typedef T type; };
+	
 	template<class T>
 	class is_integral : public false_type {};
 
