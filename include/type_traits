@@ -113,6 +113,27 @@ namespace std {
 	template<> class is_integral<char8_t> : public true_type {};
 #endif
 
+	template<class T> class is_unsigned : public false_type {};
+	template<class T> class is_unsigned<const T> : public is_unsigned<T> {};
+	template<class T> class is_unsigned<volatile T> : public is_unsigned<T> {};
+	template<class T> class is_unsigned<const volatile T> : public is_unsigned<T> {};
+
+	template<> class is_unsigned<bool> : public true_type {};
+	template<> class is_unsigned<unsigned char> : public true_type {};
+	template<> class is_unsigned<unsigned short> : public true_type {};
+	template<> class is_unsigned<unsigned int> : public true_type {};
+	template<> class is_unsigned<unsigned long> : public true_type {};
+	template<> class is_unsigned<unsigned long long> : public true_type {};
+	template<> class is_unsigned<char16_t> : public true_type {};
+	template<> class is_unsigned<char32_t> : public true_type {};
+#if __cplusplus >= 202002L
+	template<> class is_unsigned<char8_t> : public true_type {};
+#endif
+	template<> class is_unsigned<char>
+	: public integral_constant<bool, ((char)0 < (char)-1)> {};
+	template<> class is_unsigned<wchar_t>
+	: public integral_constant<bool, ((wchar_t)0 < (wchar_t)-1)> {};
+
 	template<class T>
 	class add_rvalue_reference {
 	public:
