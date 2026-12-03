@@ -1,0 +1,14 @@
+#ifndef __FUNCTIONAL__
+#define __FUNCTIONAL__
+
+namespace std {
+	template<class T>
+	class less {
+	public:
+		constexpr bool operator()(const T& x, const T& y) const {
+			return x < y;
+		}
+	};
+}
+
+#endif // __FUNCTIONAL__
