@@ -28,7 +28,42 @@ namespace std
             if (next == last) next = middle;
             else if (first == middle) middle = next;
         }
-        return first;
+        return result;
+    }
+    template<class RandomAccessIterator, class Compare>
+    void make_heap(RandomAccessIterator first, RandomAccessIterator last, Compare comp) {
+        size_t n = last - first;
+        size_t i = n / 2;
+        size_t j = i;
+        while (i) {
+            size_t child1 = j * 2;
+            size_t child2 = child1 + 1;
+            size_t child;
+            if (child2 <= n) {
+                child = comp(first[child1 - 1], first[child2 - 1]) ? child2 : child1;
+            }
+            else if (child1 <= n) {
+                child = child1;
+            }
+            else {
+                i--;
+                j = i;
+                continue;
+            }
+            if (comp(first[j - 1], first[child - 1])) {
+                iter_swap(first + j - 1, first + child - 1);
+                j = child;
+            }
+            else {
+                i--;
+                j = i;
+                continue;
+            }
+        }
+    }
+    template<class RandomAccessIterator>
+    void make_heap(RandomAccessIterator first, RandomAccessIterator last) {
+        make_heap(first, last, less<RandomAccessIterator>());
     }
     template <typename Iter, typename Compare>
     void sort(Iter first, Iter last, Compare comp) {
