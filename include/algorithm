@@ -63,7 +63,7 @@ namespace std
     }
     template<class RandomAccessIterator>
     void make_heap(RandomAccessIterator first, RandomAccessIterator last) {
-        make_heap(first, last, less<RandomAccessIterator>());
+        make_heap(first, last, less<typename iterator_traits<RandomAccessIterator>::value_type>());
     }
     template <typename Iter, typename Compare>
     void sort(Iter first, Iter last, Compare comp) {
@@ -100,7 +100,7 @@ namespace std
             return;
         }
         else {
-            size_t size = sizeof(iterator_traits<Iter>::value_type);
+            size_t size = sizeof(typename iterator_traits<Iter>::value_type);
             /*
             auto run_sort = [](auto& self, Iter first, Iter last, size_t bit) {
                 size_t n = last - first;
@@ -134,8 +134,8 @@ namespace std
             */
             size_t n = last - first;
             if (n < 2) return;
-            typename iterator_traits<Iter>::value_type* a = new iterator_traits<Iter>::value_type[n];
-            typename iterator_traits<Iter>::value_type* out = new iterator_traits<Iter>::value_type[n];
+            typename iterator_traits<Iter>::value_type* a = new typename iterator_traits<Iter>::value_type[n];
+            typename iterator_traits<Iter>::value_type* out = new typename iterator_traits<Iter>::value_type[n];
             for (size_t i = 0; i < n; i++) {
                 a[i] = *(first + i);
                 if constexpr (!is_unsigned<typename iterator_traits<Iter>::value_type>::value) {
