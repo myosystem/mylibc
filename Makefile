@@ -15,10 +15,12 @@ AR   := ar rcs
 
 CXXFLAGS := \
   -m64 -std=c++20 -masm=intel \
-  -ffreestanding -fno-rtti -fno-exceptions \
+  -ffreestanding -nostdinc++ -fno-rtti -fno-exceptions \
+  -fno-zero-initialized-in-bss -fno-common \
+  -fno-stack-protector -Werror=return-type \
   -nostdlib -nostartfiles \
-  -mno-sse -mno-sse2 -mno-mmx -mno-3dnow -mno-80387 \
-  -msoft-float -mno-red-zone
+  -mno-mmx -mno-3dnow -msse2 -mfpmath=sse \
+  -mno-red-zone
 
 ifeq ($(CONFIG),Debug)
   CXXFLAGS += -g -O0
