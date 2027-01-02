@@ -13,6 +13,11 @@ int __cxa_atexit(void (*func)(void*), void* arg, void* dso);
 int atoi(const char* str);
 long strtol(const char* str, char** endptr, int base);
 #ifdef __cplusplus
+[[noreturn]] void abort(void);
+#else
+_Noreturn void abort(void);
+#endif
+#ifdef __cplusplus
 }
 #endif // __cplusplus
 #endif // __STDLIB_H__

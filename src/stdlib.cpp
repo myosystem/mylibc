@@ -1,10 +1,11 @@
-﻿#include <stdlib.h>
+#include <stdlib.h>
 #include <stdint.h>
 #include <stddef.h>
 #include <stdio.h>
 #include <unistd.h>
 #include <string.h>
 #include <vector>
+#include <signal.h>
 #define PAGE_SIZE 4096
 #define MMAP_THRESHOLD (128 * 1024) // 128KiB 이상이면 mmap 사용
 #define MIN_SLOT_PER_CHUNK 16
@@ -291,4 +292,10 @@ int atoi(const char* str) {
 }
 long strtol(const char* str, char** endptr, int base) {
     return 0;
+}
+void abort(void) {
+    raise(SIGABRT);
+    signal(SIGABRT,SIG_DFL);
+    raise(SIGABRT);
+    __builtin_unreachable();
 }
